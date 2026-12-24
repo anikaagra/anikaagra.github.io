@@ -240,6 +240,11 @@ tabs.forEach((b, i) => {
   b.addEventListener('click', () => { show(b); try { history.replaceState(null, '', '#' + b.id.slice(2)); } catch {} });
   b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click(); } });
 });
+// a refresh goes back to the plain address and the first tab; shared links like /#projects still open their tab
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  try { history.scrollRestoration = 'manual'; history.replaceState(null, '', location.pathname + location.search); } catch {}
+  scrollTo(0, 0);
+}
 show(tabs[0]); route(); addEventListener('hashchange', route);
 document.querySelectorAll('#spots a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const to = a.getAttribute('href').slice(1), music = to === 'music'; document.getElementById('t-' + (music ? 'hobbies' : to)).click(); (music ? document.getElementById('music') : bar).scrollIntoView({ block: music ? 'center' : 'start', behavior: 'smooth' }); }));
 

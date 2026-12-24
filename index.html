@@ -52,7 +52,7 @@ h1{font-weight:600;font-size:clamp(46px,6vw,62px);line-height:1;letter-spacing:-
 .pc.loose{animation:hop .8s 1s ease-out 2}.pc.loose:nth-last-child(2){animation-delay:1.12s}.pc.loose:last-child{animation-delay:1.24s}.moved .pc{animation:none}
 .pc:focus-visible{outline:none}.pc:focus-visible .edge{stroke:#6d4fc0;stroke-width:9}
 #spots{display:none}#board.done #spots{display:inline}
-#spots a{text-decoration:none;transform-box:fill-box;transform-origin:center;animation:pop .5s .7s cubic-bezier(.16,1,.3,1) both}#spots a:nth-child(2){animation-delay:.82s}#spots a:nth-child(3){animation-delay:.94s}
+#spots a{text-decoration:none;transform-box:fill-box;transform-origin:center;animation:pop .5s .7s cubic-bezier(.16,1,.3,1) both}#spots a:nth-child(2){animation-delay:.82s}#spots a:nth-child(3){animation-delay:.94s}#spots a:nth-child(4){animation-delay:1.06s}
 @keyframes pop{from{opacity:0;transform:scale(.6)}}
 #spots rect{fill:#fff;filter:drop-shadow(0 3px 2px #1a0f2e66) drop-shadow(0 12px 14px #1a0f2e80)}#spots a:hover rect,#spots a:focus-visible rect{fill:#ffe9a3}#spots a:focus-visible{outline:none}#spots a:focus-visible rect{stroke:#6d4fc0;stroke-width:8}
 #spots text{font:700 36px "Ysabeau Office",Arial,sans-serif;fill:#241a33;text-anchor:middle}
@@ -114,6 +114,7 @@ h1{font-weight:600;font-size:clamp(46px,6vw,62px);line-height:1;letter-spacing:-
         <a href="#work"><rect x="122" y="356" width="148" height="60" rx="12"/><text x="196" y="397">Work</text></a>
         <a href="#projects"><rect x="108" y="484" width="184" height="60" rx="12"/><text x="200" y="525">Projects</text></a>
         <a href="#hobbies"><rect x="462" y="474" width="176" height="60" rx="12"/><text x="550" y="515">Hobbies</text></a>
+        <a href="#music"><rect x="642" y="402" width="134" height="60" rx="12"/><text x="709" y="443">Music</text></a>
       </g>
     </svg>
     <div class="tip"><span id="msg" role="status">Tap a piece to make the sun go down.</span><button id="again" hidden>Back to day</button></div>
@@ -138,7 +139,7 @@ details::details-content{height:0;overflow:clip;transition:height .3s cubic-bezi
 dl{margin:0;display:grid;grid-template-columns:210px minmax(0,1fr);gap:0 20px}
 dt,dd{padding:14px 0;margin:0;border-bottom:1px solid var(--line)}dt{font-weight:680;margin-right:-20px}dl>:nth-last-child(-n+2){border:0}
 .off{display:grid;gap:30px 48px;padding-top:28px;align-items:start}
-.off h2{font-size:21px;font-weight:680;line-height:1.3;margin-bottom:6px}.clues+h2,#player{margin-top:22px}
+.off h2{font-size:21px;font-weight:680;line-height:1.3;margin-bottom:6px}.clues+h2{margin-top:26px}
 #xw{display:grid;grid-template-columns:repeat(11,1fr);width:100%;max-width:418px}
 #xw label{aspect-ratio:1;position:relative;border:1px solid var(--ink);margin:0 -1px -1px 0}
 #xw input{width:100%;height:100%;padding:5px 0 0;border:0;border-radius:0;background:none;color:var(--ink);font:650 19px/1 "Ysabeau Office",Arial,sans-serif;text-align:center;text-transform:uppercase;caret-color:transparent;cursor:pointer}
@@ -149,16 +150,14 @@ dt,dd{padding:14px 0;margin:0;border-bottom:1px solid var(--line)}dt{font-weight
 .act button,.clues button{font:inherit;color:var(--ink);background:none;border:0;padding:9px 0;cursor:pointer;text-align:left}
 .act button{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .clues button{display:grid;grid-template-columns:22px 1fr;width:100%;padding:6px 0;line-height:1.4}.clues button:hover span,.clues .on span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.radio{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px 20px;align-items:center;max-width:440px;margin-top:50px;padding:20px;border-radius:18px;background:#3a57b5;color:#fff}
-.radio::before{content:"";position:absolute;left:24%;right:24%;top:-32px;height:32px;border:9px solid #241a33;border-bottom:0;border-radius:26px 26px 0 0}:root[data-sky="3"] .radio::before{border-color:#6d6088}
-.grille{aspect-ratio:1;border-radius:50%;background:radial-gradient(#cbb8ec 0 22%,#0000 23%),radial-gradient(circle,#56486f 1.6px,#0000 2px) center/9px 9px,#241a33}
-.screen{min-height:66px;padding:9px 14px;border-radius:8px;background:#ffe27a;color:#241a33;line-height:1.25;display:grid;align-content:center}.screen b{font-size:21px}
-.screen>*{animation:tune .35s cubic-bezier(.16,1,.3,1)}@keyframes tune{from{opacity:0;transform:translateX(14px)}}
-.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.keys button{font:680 18px/1 "Ysabeau Office",Arial,sans-serif;height:44px;border:0;border-radius:8px;background:#fff;color:#241a33;box-shadow:0 4px 0 #b9c4ea;cursor:pointer;transition:transform .12s,box-shadow .12s}
-.keys button:not([aria-pressed=true]):hover{background:#eef1fc}.keys [aria-pressed=true]{background:#241a33;color:#fff;transform:translateY(4px);box-shadow:none}.radio :focus-visible{outline-color:#ffe27a}
-#play{grid-column:1/-1}#play a{display:grid;place-items:center;min-height:44px;border-radius:8px;background:#241a33;color:#fff;font-weight:600;text-decoration:none}#play a:hover{background:#3a2c50}
-#play iframe{display:block;width:100%;height:80px;border:0;border-radius:12px}
+.music{margin-top:52px;padding-top:30px;border-top:1px solid var(--line)}
+.music header{display:flex;align-items:flex-end;gap:14px}.music header svg{width:60px;height:auto;flex:none}.music h2{font-size:26px;font-weight:600;line-height:1.1}
+#keys{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px;margin:18px 0 16px}
+#keys button{font:inherit;color:var(--soft);line-height:1.3;text-align:left;background:none;border:0;border-bottom:2px solid var(--line);padding:8px 0 12px;cursor:pointer}
+#keys b{display:block;font-weight:600}#keys button:hover b,#keys [aria-pressed=true] b{color:var(--ink)}#keys [aria-pressed=true]{border-color:var(--ink)}
+#play{min-height:152px}#play a{display:grid;place-content:center;gap:2px;height:152px;padding:0 20px;border-radius:12px;background:var(--word);text-align:center;text-decoration:none}#play a b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+@media(max-width:680px){#keys{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#play iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
 @media(min-width:760px){.off{grid-template-columns:418px minmax(0,1fr)}}
 @media(max-width:680px){
  .tabs{gap:20px;margin-top:28px}.tabs button{font-size:20px}
@@ -198,22 +197,22 @@ dt,dd{padding:14px 0;margin:0;border-bottom:1px solid var(--line)}dt{font-weight
 <section class="panel" role="tabpanel" id="p-hobbies" aria-labelledby="t-hobbies" hidden>
 <div class="off">
   <div><div id="xw" role="group" aria-label="Crossword of my hobbies"></div><div class="act"><button id="sol">Show solution</button><button id="clear">Clear</button><span id="won" role="status"></span></div></div>
-  <div><h2>Across</h2><div class="clues" id="across"></div><h2>Down</h2><div class="clues" id="down"></div><div id="player"><h2>On repeat</h2>
-    <div class="radio">
-      <div class="grille" aria-hidden="true"></div>
-      <div class="face">
-        <p class="screen" id="screen" role="status"></p>
-        <div class="keys" id="keys" role="group" aria-label="Pick a song"></div>
-      </div>
-      <div id="play"></div>
-    </div></div></div>
+  <div><h2>Across</h2><div class="clues" id="across"></div><h2>Down</h2><div class="clues" id="down"></div></div>
+</div>
+<div class="music" id="music">
+  <header>
+    <svg viewBox="626 358 156 142" aria-hidden="true"><path d="M660 396Q704 348 748 396" fill="none" stroke="#4b3160" stroke-width="9"/><rect x="630" y="394" width="148" height="104" rx="12" fill="#3a57b5"/><circle cx="672" cy="446" r="32" fill="#241a33"/><circle cx="672" cy="446" r="13" fill="#cbb8ec"/><rect x="718" y="414" width="46" height="20" fill="#ffe27a"/><circle cx="728" cy="462" r="9" fill="#fff"/><circle cx="754" cy="462" r="9" fill="#fff"/></svg>
+    <h2>On repeat</h2>
+  </header>
+  <div id="keys" role="group" aria-label="Pick a song"></div>
+  <div id="play"></div>
 </div>
 </section>
 </main>
 
 <script>
 {
-// ---- café radio: add a song as [title, artist, id from its Spotify link] ----
+// ---- songs: add a song as [title, artist, id from its Spotify link] ----
 const SONGS = [
   ['Dreamer', 'Laufey', '59ufJBDa8L0dduJwcxXnZj'],
   ['Adventure of a Lifetime', 'Coldplay', '69uxyAqqPIsUyTO8txoP2M'],
@@ -224,15 +223,13 @@ const SONGS = [
 const live = /^https?:$/.test(location.protocol) && !/claude|anthropic|^$/.test(location.hostname);
 const keys = document.getElementById('keys');
 function tune(n) {
-  const [title, artist, id] = SONGS[n], b = document.createElement('b'), a = document.createElement('span');
-  b.textContent = title; a.textContent = artist; document.getElementById('screen').replaceChildren(b, a);
+  const [title, artist, id] = SONGS[n], e = document.createElement(live ? 'iframe' : 'a');
   [...keys.children].forEach((k, i) => k.setAttribute('aria-pressed', i === n));
-  const e = document.createElement(live ? 'iframe' : 'a');
-  if (live) Object.assign(e, { src: `https://open.spotify.com/embed/track/${id}`, title: `${title} on Spotify`, loading: 'lazy', allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture' });
-  else { e.href = `https://open.spotify.com/track/${id}`; e.textContent = 'Play on Spotify'; }
+  if (live) Object.assign(e, { src: `https://open.spotify.com/embed/track/${id}?theme=0`, title: `${title} by ${artist}, on Spotify`, loading: 'lazy', allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture' });
+  else { e.href = `https://open.spotify.com/track/${id}`; const b = document.createElement('b'); b.textContent = `Play ${title} on Spotify`; e.append(b, 'The player with the album cover loads on the live site.'); }
   document.getElementById('play').replaceChildren(e);
 }
-SONGS.forEach(([t, a], n) => { const k = document.createElement('button'); k.textContent = n + 1; k.setAttribute('aria-label', `${t}, ${a}`); k.addEventListener('click', () => tune(n)); keys.append(k); });
+SONGS.forEach(([t, a], n) => { const k = document.createElement('button'), b = document.createElement('b'); b.textContent = t; k.append(b, a); k.addEventListener('click', () => tune(n)); keys.append(k); });
 tune(0);
 
 // ---- tabs ----
@@ -244,7 +241,7 @@ tabs.forEach((b, i) => {
   b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click(); } });
 });
 show(tabs[0]); route(); addEventListener('hashchange', route);
-document.querySelectorAll('#spots a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById('t-' + a.getAttribute('href').slice(1)).click(); bar.scrollIntoView({ block: 'start', behavior: 'smooth' }); }));
+document.querySelectorAll('#spots a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const to = a.getAttribute('href').slice(1), music = to === 'music'; document.getElementById('t-' + (music ? 'hobbies' : to)).click(); (music ? document.getElementById('music') : bar).scrollIntoView({ block: music ? 'center' : 'start', behavior: 'smooth' }); }));
 
 // ---- jigsaw: 4 by 3 pieces, 200 units each ----
 const NS = 'http://www.w3.org/2000/svg', S = 200, C = 4, R = 3;

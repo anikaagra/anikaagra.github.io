@@ -27,6 +27,19 @@ main{width:min(980px,100% - 40px);margin-inline:auto;padding:56px 0 48px}
 </style>
 </head>
 <body>
+<style>
+.bar{position:fixed;z-index:5;inset:0 0 auto;background:var(--bg);border-bottom:1px solid var(--line);visibility:hidden;transform:translateY(-100%);transition:transform .3s cubic-bezier(.16,1,.3,1),visibility .3s,background-color 1.1s}
+.bar.show{visibility:visible;transform:none}
+.bar div{width:min(980px,100% - 40px);margin-inline:auto;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar button{font:600 22px/1.2 "Ysabeau Office",Arial,sans-serif;color:var(--ink);background:none;border:0;padding:10px 0;cursor:pointer;white-space:nowrap}
+.bar .links{flex-wrap:nowrap}.bar .short{display:none}
+.tabs,.music{scroll-margin-top:72px}
+@media(max-width:600px){.bar button{font-size:19px}.bar .links{gap:0 14px;font-size:17px}.bar .full{display:none}.bar .short{display:inline}}
+</style>
+<nav class="bar" id="bar" aria-label="Name and contacts"><div>
+  <button id="up" aria-label="Anika Agrawal, back to top">Anika Agrawal</button>
+  <p class="links"><a href="https://github.com/anikaagra" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/anikaagraw" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:anika.agrawal@berkeley.edu"><span class="full">anika.agrawal@berkeley.edu</span><span class="short">Email</span></a></p>
+</div></nav>
 <main>
 
 <style>
@@ -231,6 +244,12 @@ function tune(n) {
 }
 SONGS.forEach(([t, a], n) => { const k = document.createElement('button'), b = document.createElement('b'); b.textContent = t; k.append(b, a); k.addEventListener('click', () => tune(n)); keys.append(k); });
 tune(0);
+
+// ---- top bar: shows once the contact links up top have scrolled away ----
+const topBar = document.getElementById('bar'), calm = matchMedia('(prefers-reduced-motion:reduce)');
+const contacts = new IntersectionObserver(([e]) => topBar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0));
+contacts.observe(document.querySelector('.top .links'));
+document.getElementById('up').addEventListener('click', () => scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }));
 
 // ---- tabs ----
 const tabs = [...document.querySelectorAll('[role=tab]')], bar = document.querySelector('.tabs');

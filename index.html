@@ -50,8 +50,10 @@ h1{font-weight:600;font-size:clamp(46px,6vw,62px);line-height:1;letter-spacing:-
 .pc.loose{animation:hop .8s 1s ease-out 2}.pc.loose:nth-last-child(2){animation-delay:1.12s}.pc.loose:last-child{animation-delay:1.24s}.moved .pc{animation:none}
 .pc:focus-visible{outline:none}.pc:focus-visible .edge{stroke:#6d4fc0;stroke-width:9}
 #spots{display:none}#board.done #spots{display:inline}
-#spots a{text-decoration:none}#spots rect{fill:#fff}#spots a:hover rect,#spots a:focus-visible rect{fill:#d9cbf5}
-#spots text{font:650 28px "Ysabeau Office",Arial,sans-serif;fill:#1d1726;text-anchor:middle}
+#spots a{text-decoration:none;transform-box:fill-box;transform-origin:center;animation:pop .5s .7s cubic-bezier(.16,1,.3,1) both}#spots a:nth-child(2){animation-delay:.82s}#spots a:nth-child(3){animation-delay:.94s}
+@keyframes pop{from{opacity:0;transform:scale(.6)}}
+#spots rect{fill:#c5301f;stroke:#fff;stroke-width:6}#spots a:hover rect,#spots a:focus-visible rect{fill:#8f2115}#spots a:focus-visible{outline:none}#spots a:focus-visible rect{stroke:#ffe27a;stroke-width:10}
+#spots text{font:700 36px "Ysabeau Office",Arial,sans-serif;fill:#fff;text-anchor:middle}
 .tip{display:flex;align-items:center;gap:14px;min-height:44px;color:var(--soft);font-size:18px;position:relative;transition:transform .5s cubic-bezier(.16,1,.3,1)}
 #board.done+.tip{transform:translateY(calc(-1*var(--tray,0px)))}
 #again{font:inherit;color:var(--ink);background:none;border:0;padding:10px 0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -107,9 +109,9 @@ h1{font-weight:600;font-size:clamp(46px,6vw,62px);line-height:1;letter-spacing:-
       <rect x="-12" y="-12" width="824" height="624" rx="8" fill="var(--slot)"/>
       <g id="pieces"></g>
       <g id="spots">
-        <a href="#work"><rect x="130" y="270" width="132" height="44" rx="6"/><text x="196" y="300">Work</text></a>
-        <a href="#projects"><rect x="214" y="548" width="140" height="44" rx="6"/><text x="284" y="578">Projects</text></a>
-        <a href="#hobbies"><rect x="482" y="548" width="132" height="44" rx="6"/><text x="548" y="578">Hobbies</text></a>
+        <a href="#work"><rect x="122" y="356" width="148" height="60" rx="12"/><text x="196" y="397">Work</text></a>
+        <a href="#projects"><rect x="108" y="516" width="184" height="60" rx="12"/><text x="200" y="557">Projects</text></a>
+        <a href="#hobbies"><rect x="462" y="516" width="176" height="60" rx="12"/><text x="550" y="557">Hobbies</text></a>
       </g>
     </svg>
     <div class="tip"><span id="msg" role="status">Tap a piece to make the sun go down.</span><button id="again" hidden>Back to day</button></div>
@@ -145,8 +147,16 @@ dt,dd{padding:14px 0;margin:0;border-bottom:1px solid var(--line)}dt{font-weight
 .act button,.clues button{font:inherit;color:var(--ink);background:none;border:0;padding:9px 0;cursor:pointer;text-align:left}
 .act button{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .clues button{display:grid;grid-template-columns:22px 1fr;width:100%;padding:6px 0;line-height:1.4}.clues button:hover span,.clues .on span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.songs li{padding:4px 0;color:var(--soft)}.songs a{color:var(--ink)}
-#player iframe{display:block;width:100%;height:152px;border:0;border-radius:12px}
+.radio{position:relative;display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px 20px;align-items:center;max-width:440px;margin-top:50px;padding:20px;border-radius:18px;background:#3a57b5;color:#fff}
+.radio::before{content:"";position:absolute;left:24%;right:24%;top:-32px;height:32px;border:9px solid #241a33;border-bottom:0;border-radius:26px 26px 0 0}:root[data-sky="3"] .radio::before{border-color:#6d6088}
+.grille{aspect-ratio:1;border-radius:50%;background:radial-gradient(#cbb8ec 0 22%,#0000 23%),radial-gradient(circle,#56486f 1.6px,#0000 2px) center/9px 9px,#241a33}
+.screen{min-height:66px;padding:9px 14px;border-radius:8px;background:#ffe27a;color:#241a33;line-height:1.25;display:grid;align-content:center}.screen b{font-size:21px}
+.screen>*{animation:tune .35s cubic-bezier(.16,1,.3,1)}@keyframes tune{from{opacity:0;transform:translateX(14px)}}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.keys button{font:680 18px/1 "Ysabeau Office",Arial,sans-serif;height:44px;border:0;border-radius:8px;background:#fff;color:#241a33;box-shadow:0 4px 0 #b9c4ea;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.keys button:not([aria-pressed=true]):hover{background:#eef1fc}.keys [aria-pressed=true]{background:#c5301f;color:#fff;transform:translateY(4px);box-shadow:none}.radio :focus-visible{outline-color:#ffe27a}
+#play{grid-column:1/-1}#play a{display:grid;place-items:center;min-height:44px;border-radius:8px;background:#241a33;color:#fff;font-weight:600;text-decoration:none}#play a:hover{background:#3a2c50}
+#play iframe{display:block;width:100%;height:80px;border:0;border-radius:12px}
 @media(min-width:760px){.off{grid-template-columns:418px minmax(0,1fr)}}
 @media(max-width:680px){
  .tabs{gap:20px;margin-top:28px}.tabs button{font-size:20px}
@@ -186,17 +196,42 @@ dt,dd{padding:14px 0;margin:0;border-bottom:1px solid var(--line)}dt{font-weight
 <section class="panel" role="tabpanel" id="p-hobbies" aria-labelledby="t-hobbies" hidden>
 <div class="off">
   <div><div id="xw" role="group" aria-label="Crossword of my hobbies"></div><div class="act"><button id="sol">Show solution</button><button id="clear">Clear</button><span id="won" role="status"></span></div></div>
-  <div><h2>Across</h2><div class="clues" id="across"></div><h2>Down</h2><div class="clues" id="down"></div><div id="player"><h2>On repeat</h2><ul class="songs"><li><a href="https://open.spotify.com/track/59ufJBDa8L0dduJwcxXnZj">Dreamer</a>, Laufey</li><li><a href="https://open.spotify.com/track/69uxyAqqPIsUyTO8txoP2M">Adventure of a Lifetime</a>, Coldplay</li><li><a href="https://open.spotify.com/track/41cpvQ2GyGb2BRdIRSsTqK">Moon River</a>, Frank Ocean</li><li><a href="https://open.spotify.com/track/5udGjYNG57hYIUD61rfcGL">Kahan Woh Din Gaye</a>, Dream Note</li></ul></div></div>
+  <div><h2>Across</h2><div class="clues" id="across"></div><h2>Down</h2><div class="clues" id="down"></div><div id="player"><h2>On repeat</h2>
+    <div class="radio">
+      <div class="grille" aria-hidden="true"></div>
+      <div class="face">
+        <p class="screen" id="screen" role="status"></p>
+        <div class="keys" id="keys" role="group" aria-label="Pick a song"></div>
+      </div>
+      <div id="play"></div>
+    </div></div></div>
 </div>
 </section>
 </main>
 
 <script>
 {
-// Paste a Spotify playlist's embed address here to show a player, for example
-// "https://open.spotify.com/embed/playlist/PLAYLIST_ID"
-const SPOTIFY = "";
-if (SPOTIFY) { const f = document.createElement('iframe'); f.src = SPOTIFY; f.title = 'My Spotify playlist'; f.loading = 'lazy'; f.allow = 'encrypted-media; clipboard-write'; document.getElementById('player').replaceChildren(f); }
+// ---- café radio: add a song as [title, artist, id from its Spotify link] ----
+const SONGS = [
+  ['Dreamer', 'Laufey', '59ufJBDa8L0dduJwcxXnZj'],
+  ['Adventure of a Lifetime', 'Coldplay', '69uxyAqqPIsUyTO8txoP2M'],
+  ['Moon River', 'Frank Ocean', '41cpvQ2GyGb2BRdIRSsTqK'],
+  ['Kahan Woh Din Gaye', 'Dream Note', '5udGjYNG57hYIUD61rfcGL'],
+];
+// Spotify's player only loads on the live site, so previews get a link instead
+const live = /^https?:$/.test(location.protocol) && !/claude|anthropic|^$/.test(location.hostname);
+const keys = document.getElementById('keys');
+function tune(n) {
+  const [title, artist, id] = SONGS[n], b = document.createElement('b'), a = document.createElement('span');
+  b.textContent = title; a.textContent = artist; document.getElementById('screen').replaceChildren(b, a);
+  [...keys.children].forEach((k, i) => k.setAttribute('aria-pressed', i === n));
+  const e = document.createElement(live ? 'iframe' : 'a');
+  if (live) Object.assign(e, { src: `https://open.spotify.com/embed/track/${id}`, title: `${title} on Spotify`, loading: 'lazy', allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture' });
+  else { e.href = `https://open.spotify.com/track/${id}`; e.textContent = 'Play on Spotify'; }
+  document.getElementById('play').replaceChildren(e);
+}
+SONGS.forEach(([t, a], n) => { const k = document.createElement('button'); k.textContent = n + 1; k.setAttribute('aria-label', `${t}, ${a}`); k.addEventListener('click', () => tune(n)); keys.append(k); });
+tune(0);
 
 // ---- tabs ----
 const tabs = [...document.querySelectorAll('[role=tab]')], bar = document.querySelector('.tabs');

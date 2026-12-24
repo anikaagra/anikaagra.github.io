@@ -241,8 +241,9 @@ tabs.forEach((b, i) => {
   b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); n.click(); } });
 });
 // a refresh goes back to the plain address and the first tab; shared links like /#projects still open their tab
+try { history.scrollRestoration = 'manual'; } catch {}
 if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-  try { history.scrollRestoration = 'manual'; history.replaceState(null, '', location.pathname + location.search); } catch {}
+  try { history.replaceState(null, '', location.pathname + location.search); } catch {}
   scrollTo(0, 0);
 }
 show(tabs[0]); route(); addEventListener('hashchange', route);

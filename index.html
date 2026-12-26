@@ -330,12 +330,13 @@ again.addEventListener('click', scatter); scatter();
 
 // ---- hobby crossword: word, row, column, 1 if it runs down, clue ----
 const WORDS = [
-  ['FILMS', 0, 5, 0, 'The Truman Show is my favorite of these'],
-  ['MUSIC', 0, 8, 1, 'Usually playing in my headphones'],
-  ['CAFEHOPPING', 3, 0, 0, 'Trying one coffee shop after another (2 words)'],
-  ['PUZZLES', 3, 6, 1, 'Jigsaws, or what you\'re doing now'],
-  ['GARBA', 3, 10, 1, 'Gujarati folk dance'],
-  ['CROCHET', 8, 1, 0, 'Turning yarn into sweaters'],
+  ['PUZZLES', 0, 3, 1, 'Jigsaws, or what you\'re doing now'],
+  ['PINGPONG', 1, 6, 1, 'Also called table tennis (2 words)'],
+  ['CROCHET', 2, 0, 1, 'Turning yarn into sweaters'],
+  ['FILMS', 2, 5, 0, 'The Truman Show is my favorite of these'],
+  ['MUSIC', 2, 8, 1, 'Usually playing in my headphones'],
+  ['CAFEHOPPING', 5, 0, 0, 'Trying one coffee shop after another (2 words)'],
+  ['GARBA', 8, 6, 0, 'Gujarati folk dance'],
 ];
 const xw = document.getElementById('xw'), won = document.getElementById('won'), cell = {};
 const keyOf = (w, k) => WORDS[w][3] ? `${WORDS[w][1] + k},${WORDS[w][2]}` : `${WORDS[w][1]},${WORDS[w][2] + k}`;
